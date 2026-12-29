@@ -1,0 +1,34 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Small event handlers
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 3
+    MemorySize: 128
+    Tags:
+      c2c-value-test: "true"
+Resources:
+  IntakeFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: c2cvt-sam-intake
+      Handler: index.handler
+      InlineCode: |
+        def handler(event, context):
+            return "ok"
+  ReportFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: c2cvt-sam-report
+      Handler: index.handler
+      InlineCode: |
+        def handler(event, context):
+            return "ok"
+  WorkQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: c2cvt-sam-work
+      Tags:
+        - Key: c2c-value-test
+          Value: "true"
