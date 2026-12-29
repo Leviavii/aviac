@@ -1,0 +1,28 @@
+name: c2cvt-pulumi
+runtime: yaml
+description: Three parameters
+resources:
+  limits:
+    type: aws:ssm:Parameter
+    properties:
+      name: /c2cvt/pulumi/limits
+      type: String
+      value: placeholder
+      tags:
+        c2c-value-test: "true"
+  mode:
+    type: aws:ssm:Parameter
+    properties:
+      name: /c2cvt/pulumi/mode
+      type: String
+      value: placeholder
+      tags:
+        c2c-value-test: "true"
+  region:
+    type: aws:ssm:Parameter
+    properties:
+      name: /c2cvt/pulumi/region
+      type: String
+      value: placeholder
+      tags:
+        c2c-value-test: "true"

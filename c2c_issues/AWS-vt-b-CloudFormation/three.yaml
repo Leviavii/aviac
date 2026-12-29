@@ -1,0 +1,16 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Resources:
+  Topic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: c2cvt-cfn-three-topic
+  Queue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: c2cvt-cfn-three-queue
+  Param:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: /c2cvt/cfn/three
+      Type: String
+      Value: placeholder

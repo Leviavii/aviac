@@ -1,0 +1,29 @@
+name: terraform-apply
+on:
+  workflow_dispatch:
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - name: one
+        working-directory: c2c_issues/AWS-vt-c/one
+        run: |
+          terraform init -backend-config="bucket=avitch-awesome-tf-bucket" -backend-config="key=c2c_issues/AWS-vt-c/one/terraform.tfstate" -backend-config="region=us-east-1"
+          terraform apply -auto-approve
+      - name: two
+        working-directory: c2c_issues/AWS-vt-c/two
+        run: |
+          terraform init -backend-config="bucket=avitch-awesome-tf-bucket" -backend-config="key=c2c_issues/AWS-vt-c/two/terraform.tfstate" -backend-config="region=us-east-1"
+          terraform apply -auto-approve
+      - name: three
+        working-directory: c2c_issues/AWS-vt-c/three
+        run: |
+          terraform init -backend-config="bucket=avitch-awesome-tf-bucket" -backend-config="key=c2c_issues/AWS-vt-c/three/terraform.tfstate" -backend-config="region=us-east-1"
+          terraform apply -auto-approve
+      - name: four
+        working-directory: c2c_issues/AWS-vt-c/four
+        run: |
+          terraform init -backend-config="bucket=avitch-awesome-tf-bucket" -backend-config="key=c2c_issues/AWS-vt-c/four/terraform.tfstate" -backend-config="region=us-east-1"
+          terraform apply -auto-approve
